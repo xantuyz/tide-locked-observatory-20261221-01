@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Tide-Locked Observatory — an escape room</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☾</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="observatory-stage">
+  <header id="objective-bar">
+    <div id="game-title">THE TIDE-LOCKED OBSERVATORY</div>
+    <div id="objective-text">Objective: escape before the high tide seals the door.</div>
+    <div id="escape-clock">00:00</div>
+    <button id="hint-button" type="button">Hint</button>
+    <button id="reset-button" type="button">Reset</button>
+  </header>
+
+  <section id="room-frame">
+    <canvas id="room-canvas" width="1280" height="620" tabindex="0"
+      aria-label="One locked observatory room: round tide window, telescope, chart desk with a padlocked drawer, wall clock, keypad panel, gear cabinet, and an iron door with three locks"></canvas>
+    <div id="hover-label" hidden></div>
+
+    <div id="keypad-overlay" class="overlay-panel" hidden>
+      <h2>Keypad lock</h2>
+      <p class="overlay-clue">Four digits. The room itself remembers the hour of the tide.</p>
+      <div id="keypad-display">____</div>
+      <div id="keypad-keys"></div>
+      <div class="overlay-actions">
+        <button id="keypad-clear" type="button">Clear</button>
+        <button id="keypad-close" type="button">Step back (Esc)</button>
+      </div>
+    </div>
+
+    <div id="tide-chart-overlay" class="overlay-panel" hidden>
+      <h2>Tide chart</h2>
+      <canvas id="tide-chart-canvas" width="520" height="300"></canvas>
+      <p class="overlay-clue">High tide <strong>11:47</strong>. Moon order for the door dial:
+        crescent &rarr; half &rarr; full.</p>
+      <div class="overlay-actions">
+        <button id="tide-chart-close" type="button">Put it away (Esc)</button>
+      </div>
+    </div>
+
+    <div id="moon-dial-overlay" class="overlay-panel" hidden>
+      <h2>Door dial — three moon phases</h2>
+      <p class="overlay-clue">Click each dial to turn it. Align the moons the way the tide chart
+        orders them, then wind the crank.</p>
+      <div id="moon-dial-row"></div>
+      <div class="overlay-actions">
+        <button id="crank-turn-button" type="button">Wind the crank</button>
+        <button id="moon-dial-close" type="button">Step back (Esc)</button>
+      </div>
+    </div>
+
+    <div id="escape-overlay" class="overlay-panel" hidden>
+      <h2>You escaped the observatory</h2>
+      <p id="escape-summary">Dawn over the harbour, and the tide goes out without you.</p>
+      <div id="escape-stars" aria-label="escape rating"></div>
+      <div class="overlay-actions">
+        <button id="play-again-button" type="button">Play again</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="inventory-bar">
+    <span id="inventory-label">Inventory</span>
+    <div id="inventory-slots"></div>
+    <p id="narration-line">The iron door has three locks. Somewhere in plain sight, this room keeps its answers.</p>
+  </footer>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>

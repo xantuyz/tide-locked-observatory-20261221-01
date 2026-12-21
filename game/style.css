@@ -1,0 +1,85 @@
+/* The Tide-Locked Observatory: ink-blue night, warm brass, one seal-red accent. */
+:root {
+  --ink: #0a1626;
+  --ink-deep: #060e1a;
+  --teal: #123a44;
+  --brass: #c9973f;
+  --brass-bright: #f0c46a;
+  --parchment: #efe3c2;
+  --seal-red: #b33a2e;
+  --tide-green: #57c98a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(1200px 700px at 50% 30%, #10283f 0%, var(--ink-deep) 70%);
+  color: var(--parchment);
+  font-family: Georgia, "Times New Roman", serif;
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+}
+#observatory-stage { width: 1280px; max-width: 100%; }
+#objective-bar {
+  display: flex; align-items: center; gap: 18px;
+  background: linear-gradient(180deg, #16324a, #0d2136);
+  border: 2px solid var(--brass); border-bottom: none;
+  border-radius: 14px 14px 0 0; padding: 9px 18px;
+}
+#game-title { font-weight: bold; letter-spacing: 2px; color: var(--brass-bright); font-size: 19px; }
+#objective-text { flex: 1; font-style: italic; font-size: 16px; }
+#escape-clock { font-family: "Courier New", monospace; font-size: 20px; color: #bfe3ff; }
+button {
+  background: linear-gradient(180deg, #2a4a63, #17334a);
+  color: var(--parchment); border: 1px solid var(--brass); border-radius: 8px;
+  padding: 7px 14px; font-family: inherit; font-size: 15px; cursor: pointer;
+}
+button:hover { background: linear-gradient(180deg, #38607f, #1f415c); }
+#room-frame { position: relative; border-left: 2px solid var(--brass); border-right: 2px solid var(--brass); }
+#room-canvas { display: block; width: 100%; height: auto; cursor: pointer; outline: none; }
+#hover-label {
+  position: absolute; pointer-events: none; z-index: 5;
+  background: rgba(6, 14, 26, 0.92); border: 1px solid var(--brass-bright);
+  color: var(--brass-bright); border-radius: 6px; padding: 3px 10px; font-size: 15px;
+}
+.overlay-panel {
+  position: absolute; z-index: 6; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  background: linear-gradient(180deg, rgba(22, 44, 66, 0.97), rgba(10, 24, 40, 0.97));
+  border: 3px solid var(--brass); border-radius: 16px; padding: 20px 28px;
+  text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75); min-width: 420px;
+}
+.overlay-panel h2 { margin: 0 0 6px; color: var(--brass-bright); letter-spacing: 1px; }
+.overlay-clue { margin: 4px 0 14px; font-style: italic; font-size: 16px; }
+.overlay-actions { display: flex; gap: 12px; justify-content: center; margin-top: 16px; }
+#keypad-display {
+  font-family: "Courier New", monospace; font-size: 44px; letter-spacing: 14px;
+  background: #04101d; color: #8fe3b0; border: 2px inset var(--teal);
+  border-radius: 10px; padding: 6px 0 6px 14px; margin-bottom: 14px;
+}
+#keypad-keys { display: grid; grid-template-columns: repeat(3, 84px); gap: 10px; justify-content: center; }
+#keypad-keys button { font-size: 26px; padding: 12px 0; font-family: "Courier New", monospace; }
+#moon-dial-row { display: flex; gap: 22px; justify-content: center; }
+.moon-dial {
+  width: 118px; height: 118px; border-radius: 50%; font-size: 52px;
+  background: radial-gradient(circle at 35% 30%, #33506b, #10253c 75%);
+  border: 4px solid var(--brass); color: #f4e9c8; line-height: 1;
+}
+.moon-dial small { display: block; font-size: 13px; letter-spacing: 1px; color: var(--brass-bright); margin-top: 4px; }
+#escape-stars { font-size: 44px; color: var(--brass-bright); letter-spacing: 8px; }
+#inventory-bar {
+  display: flex; align-items: center; gap: 16px;
+  background: linear-gradient(180deg, #0d2136, #081627);
+  border: 2px solid var(--brass); border-top: none;
+  border-radius: 0 0 14px 14px; padding: 10px 18px; min-height: 76px;
+}
+#inventory-label { font-weight: bold; letter-spacing: 2px; color: var(--brass-bright); }
+#inventory-slots { display: flex; gap: 10px; }
+.inventory-slot {
+  width: 58px; height: 58px; border: 2px dashed rgba(201, 151, 63, 0.55);
+  border-radius: 10px; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; font-size: 26px; background: rgba(255, 255, 255, 0.04);
+}
+.inventory-slot small { font-size: 10px; letter-spacing: 0.5px; color: var(--parchment); }
+.inventory-slot.filled { border-style: solid; cursor: pointer; }
+.inventory-slot.held { border-color: var(--tide-green); box-shadow: 0 0 0 2px rgba(87, 201, 138, 0.5); }
+#narration-line { flex: 1; margin: 0; font-size: 17px; font-style: italic; text-align: right; }
